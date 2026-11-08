@@ -19,7 +19,7 @@ let seed=3741;
 function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
 const result={cases:3000,seed:3741,agreement:0,violations:0,feasible:0,baselines:{firstDaytime:{valid:0,optimal:0},noon:{valid:0,optimal:0},firstHourOnly:{valid:0,optimal:0}},kind:'synthetic scheduling correctness, not forecast accuracy'};
 for(let i=0;i<result.cases;i++) {
-  const p={...DEFAULTS,duration:1+i%3,rain:[20,30,50][i%3],wind:[15,25,35][i%3]};
+  const p={...DEFAULTS,duration:1+i%8,rain:[20,30,50][i%3],wind:[15,25,35][i%3]};
   const hours=Array.from({length:72},(_,j)=>({epoch:Date.UTC(2026,10,5)/1000+j*3600,day:`2026-11-${String(5+Math.floor(j/24)).padStart(2,'0')}`,hour:j%24,temp:Math.floor(rand()*36),rain:Math.floor(rand()*80),wind:Math.floor(rand()*45),code:rand()<.03?95:2}));
   if(i%5===0) hours[Math.floor(rand()*72)].rain=null;
   if(i%7===0) hours.splice(Math.floor(rand()*72),1);

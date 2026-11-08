@@ -1,6 +1,6 @@
 {
   "name": "outside-weather-windows",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "evaluate": "node scripts/evaluate.mjs",
     "test:e2e": "playwright test",
     "smoke": "node scripts/smoke.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "mcp": "node scripts/mcp.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",
@@ -18,5 +19,9 @@
     "gifenc": "1.0.3",
     "lighthouse": "13.5.0",
     "pngjs": "7.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
   }
 }

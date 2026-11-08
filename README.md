@@ -1,24 +1,25 @@
 <div align="center">
   <img src="weather_project/docs/assets/banner.svg" alt="Outside — Find a little room for the outdoors" width="100%">
-  <p><strong>A continuous weather window for your next walk or casual ride.</strong></p>
+  <p><strong>Make a real plan for your next walk, ride or afternoon outside.</strong></p>
   <p>
     <a href="https://brej-29.github.io/outside-weather/"><img src="https://img.shields.io/badge/Open_the_planner-264b3c?style=for-the-badge" alt="Open the planner"></a>
     <a href="https://github.com/brej-29/outside-weather/actions/workflows/verify-deploy.yml"><img src="https://github.com/brej-29/outside-weather/actions/workflows/verify-deploy.yml/badge.svg?branch=main" alt="Verification and deployment"></a>
     <img src="https://img.shields.io/badge/API_key-not_required-e7c76d?labelColor=264b3c" alt="No API key required">
-    <img src="https://img.shields.io/badge/Runtime_dependencies-0-e7c76d?labelColor=264b3c" alt="Zero runtime dependencies">
+    <img src="https://img.shields.io/badge/Browser_runtime_dependencies-0-e7c76d?labelColor=264b3c" alt="Zero browser runtime dependencies">
   </p>
   <p><a href="#see-it-in-action">Demo</a> · <a href="#run-locally">Quick start</a> · <a href="#secrets-and-variables">Configuration</a> · <a href="weather_project/docs/WHY.md">Why this exists</a></p>
 </div>
 
 ## From a forecast to a plan
 
-A dry noon does not tell you whether the next two hours fit your preferences. Outside checks **every hour of your outing**, rejects blocks that do not fit, and suggests a date and time you can inspect.
+A dry noon does not tell you whether the next two hours fit your preferences. Outside checks **every hour of your outing**, ranks exact fits, and explains the closest alternative when your preferences cannot all be met.
 
-1. Enter a city and choose **1, 2 or 3 hours**.
-2. Click **Find my window**, then choose the correct place.
-3. Read your suggested outing. Pick another day or open **Weather preferences** to adjust the limits.
+1. Enter a city and choose **1–8 hours**.
+2. Pick **Easygoing**, **Chase the sun**, **Cloudy & cozy** or **Keep it cool**. Fine-tune any limit.
+3. Click **Find my window**, then choose the correct place.
+4. Read your suggested outing. Pick another day or open **Weather preferences** to adjust the limits.
 
-Add a second city to compare places. Times are local to each place. No account or location permission is needed.
+Add a second city to compare places. Your cities and preferences return on your next visit. Export exact matches to your calendar as an `.ics` file. Times are local to each place. No account or location permission is needed.
 
 ## See it in action
 
@@ -33,6 +34,7 @@ Add a second city to compare places. Times are local to each place. No account o
 | Will each hour fit? | Checks against rain, wind and feels-like limits |
 | What about another day? | Day switching recalculates that day's suggestion |
 | Why this time? | Hourly values, missing-data labels and rejection reasons |
+| What if nothing fits? | A labeled alternative with explicit trade-offs, or a shorter outing |
 | What if the service fails? | Bounded requests, caching and a recoverable error state |
 
 <details>
@@ -101,10 +103,10 @@ The threshold was recorded before building: **zero invalid recommendations and e
 | --- | --- |
 | Complete rankings matching the reference | **3,000 / 3,000** |
 | Constraint violations | **0** |
-| Cases containing an eligible window | 1,735 |
-| First-daytime baseline: valid / optimal starts | 109 / 56 |
-| Noon baseline: valid / optimal starts | 95 / 41 |
-| First-hour-only ablation: valid / optimal starts | 1,284 / 1,284 |
+| Cases containing an eligible window | 626 |
+| First-daytime baseline: valid / optimal starts | 67 / 21 |
+| Noon baseline: valid / optimal starts | 89 / 16 |
+| First-hour-only ablation: valid / optimal starts | 485 / 485 |
 
 These deliberately difficult synthetic cases measure software correctness, **not** forecast accuracy, typical weather frequencies, demand or faster decision-making. [Results](weather_project/docs/evaluation.json) · [Validation](weather_project/docs/VALIDATION.md) · [15 skeptical questions and falsification plan](weather_project/docs/WHY.md).
 
@@ -116,15 +118,44 @@ Automated accessibility checks cover phone, tablet and desktop widths. Local Lig
 flowchart LR
   A[Choose a city] --> B[Hourly forecast]
   B --> C[Normalize local time]
-  C --> D[Check every continuous window]
-  D --> E[Rank eligible windows]
-  E --> F[Explain the outing and its hours]
+  C --> D[Check every continuous 1–8 hour window]
+  D --> E{Exact matches?}
+  E -->|Yes| F[Rank rain, wind, comfort]
+  E -->|No| G[Label closest fit and trade-offs]
+  F --> H[Hourly evidence and calendar]
+  G --> H
 ```
 
-Every block between **7am and 8pm local time** is checked across three calendar days. Missing required values and thunderstorm codes reject a block. Eligible windows rank by peak hourly rain chance, then peak wind, then temperature comfort, then earliest start. The first selection opens the best available day; choosing another day updates its suggestion.
+Every block between **7am and 8pm local time** is checked across three calendar days. Missing required values and thunderstorm codes reject a block. Sky presets also check WMO codes: 0–1 for clear skies, 2–3 for cloudy skies. Closest alternatives use broader preferences while excluding missing inputs and thunderstorms. If the duration cannot fit, a shorter alternative is labeled. Exact windows rank by peak hourly rain chance, then peak wind, then temperature comfort, then earliest start. The first selection opens the best available day; choosing another day updates its suggestion.
 
-There is no model, backend, tracking or automatic geolocation. Queries go to Open-Meteo; preferences and cached forecasts stay in your browser. [Architecture](weather_project/docs/ARCHITECTURE.md) · [Design system](weather_project/DESIGN.md).
+The website has no model, backend, tracking or automatic geolocation. The optional local MCP process has its own Node dependencies and shares the pure planner. Queries go to Open-Meteo; preferences and cached forecasts stay in your browser. [Architecture](weather_project/docs/ARCHITECTURE.md) · [Design system](weather_project/DESIGN.md).
 
 This is for ordinary urban outings. Civil hours are not guaranteed daylight. Gusts, air quality, UV, ice, terrain and official warnings are outside scope. Peak hourly rain chance is not the probability of staying dry for the whole outing. Check local warnings before leaving.
 
 Weather: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Location data: GeoNames via Open-Meteo. Self-hosted Newsreader uses its included [SIL Open Font License](weather_project/web/fonts/OFL.txt).
+
+## Use Outside from an AI client
+
+The optional local MCP server exposes **search_places** and **plan_weather_window**, sharing the website's live weather, presets and matching logic. Connect a desktop MCP client to `node` with the absolute path to `weather_project/scripts/mcp.mjs`. No key or listening port is needed. This is a local integration; GitHub Pages does not host a remote MCP endpoint. [Setup and tool reference](weather_project/docs/MCP.md).
+
+```mermaid
+sequenceDiagram
+  participant Person
+  participant Client as Desktop MCP client
+  participant Outside as Local Outside tools
+  participant Weather as Open-Meteo
+  Person->>Client: Find a cloudy two-hour outing
+  Client->>Outside: search_places
+  Outside->>Weather: Geocode city
+  Outside-->>Client: City candidates
+  Client->>Person: Choose the intended city
+  Client->>Outside: plan_weather_window
+  Outside->>Weather: Hourly forecast
+  Outside-->>Client: Exact fits or labeled alternatives
+```
+
+## Project story and discovery
+
+[Complete handoff and portfolio kit](HANDOFF.md) covers the problem, decisions, difficulties, architecture, test evidence, operational limits, resume copy and LinkedIn drafts. [Search and discovery](weather_project/docs/SEO.md) explains metadata, social previews, indexing and remaining owner steps.
+
+The GIF above is an actual sample-mode recording. The website's moving sun and atmospheric background respect reduced-motion preferences. [Animated demo](weather_project/docs/assets/planner-demo.gif) · [Phone layout](weather_project/docs/screenshots/phone.png) · [Repository](https://github.com/brej-29/outside-weather).

@@ -17,6 +17,11 @@ try {
   }
   await page.goto(process.env.APP_URL || 'http://127.0.0.1:4173/');
   await page.evaluate(() => document.fonts.ready);
+  const social = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+  await social.goto(process.env.APP_URL || 'http://127.0.0.1:4173/');
+  await social.evaluate(() => document.fonts.ready);
+  await social.screenshot({ path: 'web/social.png' });
+  await social.close();
   await frame();
   await page.getByRole('button', { name: /explore a sample/i }).click();
   await page.locator('.forecast-area').scrollIntoViewIfNeeded();

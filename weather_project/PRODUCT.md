@@ -1,5 +1,5 @@
 ﻿# Product
-Outside helps people with flexible schedules choose a continuous 1–3 hour window for an ordinary walk or casual ride in either of two places. It retains the original city's weather-comparison idea.
+Outside helps people with flexible schedules choose a continuous 1–8 hour window for an ordinary walk or casual ride in either of two places. It retains the original city's weather-comparison idea.
 
 ## Platform
 Web, static, responsive, browser-local preferences. Noncommercial, no account, no paid services.
@@ -18,3 +18,6 @@ Browser ES modules, static hosting, Node built-in tests. Configurable Open-Meteo
 
 ## Visual authority
 Replacement of the unstyled city-summary form. Code-first operate surface; the user explicitly delegated creative decisions and asked questions only for blockers, so the skill's optional interview is superseded by that instruction.
+
+## Repeat use and alternatives
+Four editable weather presets include actual sky-code preferences. Save two cities locally, export exact windows to calendar, and explain closest fits or shorter durations when no exact fit exists. The optional local MCP interface reuses the same planner. User retention remains unmeasured.

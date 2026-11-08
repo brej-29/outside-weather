@@ -3,7 +3,7 @@ import { normalize } from './planner.js';
 
 const memory = new Map();
 function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return memory.get(key); } }
-function write(key, value) { memory.set(key, value); try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Memory cache works when browser storage is unavailable. */ } }
+function write(key, value) { if (memory.size >= 64) memory.delete(memory.keys().next().value); memory.set(key, value); try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Memory cache works when browser storage is unavailable. */ } }
 async function request(url, signal) {
   const timeout = AbortSignal.timeout(CONFIG.timeoutMs);
   const response = await fetch(url, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
@@ -16,10 +16,10 @@ export async function searchPlaces(query, signal) {
   const data = await request(url, signal);
   return (data.results || []).map(p => ({ name: p.name, region: p.admin1 || p.country || '', country: p.country || '', latitude: p.latitude, longitude: p.longitude }));
 }
-export async function forecast(place) {
+export async function forecast(place, { force = false } = {}) {
   const key = `outside-v1:${place.latitude},${place.longitude}`;
   const cached = read(key);
-  if (cached && Date.now() - cached.at < CONFIG.cacheMinutes * 60000) {
+  if (!force && cached && Date.now() - cached.at < CONFIG.cacheMinutes * 60000) {
     try { return { ...cached, hours: normalize(cached.data), cached: true }; } catch { /* Replace invalid cached responses. */ }
   }
   const url = new URL(CONFIG.forecast);

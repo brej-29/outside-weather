@@ -5,4 +5,4 @@ if (dirname(output) !== process.cwd()) throw new Error('Build output must be ins
 await rm(output, { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 await cp('web', 'dist', { recursive: true });
-console.log('Static app copied to dist. No runtime dependencies.');
+console.log('Static app copied to dist. No browser runtime dependencies.');

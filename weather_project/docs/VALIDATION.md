@@ -1,5 +1,13 @@
 # Validation record
 
+## Update: 8 November 2026
+
+The expanded release passes 12 unit/integration checks and six browser tests. The deterministic evaluation now covers durations 1–8: 3,000/3,000 exact rankings agree, zero violations, 626 feasible cases. Separate targeted tests cover sky presets, approximate alternatives, shorter duration, UTC calendar export and MCP discovery/input validation. Browser tests cover restored cities and calendar download. A real Bengaluru flow completed with zero browser errors. The refreshed GIF and responsive screenshots reflect this release. Dependency audit reported zero known vulnerabilities. Earlier Lighthouse numbers below are historical, not new release measurements.
+
+The mechanical design detector found contextual palette/font/type-ramp advisories. The pine/paper journal identity is intentional; automated axe checks found zero violations at tested sizes. Manual assistive-technology testing remains outstanding.
+
+## Earlier baseline record
+
 Run date: 2026-11-05. Node 24.17.0 on Windows. The project now has a public repository, a backed-up baseline and a feature-branch workflow. No original pre-rebuild history was supplied.
 
 | Check | Evidence | Outcome |

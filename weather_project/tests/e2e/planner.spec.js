@@ -1,5 +1,33 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+test('long outings, sky presets, calendar export and returning cities',async({page})=>{
+  await page.route('**/v1/search?**',r=>r.fulfill({json:{results:[{name:'Return City',latitude:12,longitude:77}]}}));
+  const base=Math.ceil(Date.now()/3600000)*3600;
+  await page.route('**/v1/forecast?**',r=>r.fulfill({json:{timezone:'Etc/UTC',utc_offset_seconds:0,hourly:{time:Array.from({length:72},(_,i)=>base+i*3600),apparent_temperature:Array(72).fill(20),precipitation_probability:Array(72).fill(10),wind_speed_10m:Array(72).fill(10),weather_code:Array(72).fill(2)}}}));
+  await page.goto('./');
+  await page.getByLabel('Where are you heading?').fill('Return');
+  await page.getByRole('button',{name:'Find my window',exact:true}).click();
+  await page.locator('#search-results button').click();
+  await page.getByLabel('How long?').selectOption('8');
+  await page.locator('[data-day]').nth(1).click();
+  await expect(page.locator('.recommendation')).toContainText('8 uninterrupted hours');
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Add window to calendar'}).click();
+  expect((await download).suggestedFilename()).toBe('outside-window.ics');
+  await page.getByRole('button',{name:'Chase the sun',exact:true}).click();
+  await expect(page.locator('.recommendation')).toHaveCount(0);
+  await expect(page.locator('.near-match')).toContainText('Not clear or mainly clear');
+  await page.reload();
+  await expect(page.locator('.place-top h3')).toHaveText('Return City');
+  await expect(page.getByLabel('How long?')).toHaveValue('8');
+  await page.locator('[data-day]').nth(1).click();
+  await page.getByRole('button',{name:'Cloudy & cozy',exact:true}).click();
+  await expect(page.locator('.recommendation')).toContainText('8 uninterrupted hours');
+  await page.getByRole('button',{name:'Remove Return City',exact:true}).click();
+  await page.reload();
+  await expect(page.locator('.place-chip')).toHaveCount(0);
+});
 test('main flow: search, choose, plan, inspect, change preferences',async({page})=>{
   // Network fixtures are explicit synthetic test inputs, never product live results.
   await page.route('**/v1/search?**',route=>route.fulfill({json:{results:[{name:'Test City',admin1:'Test region',country:'Test country',latitude:12,longitude:77}]}}));
