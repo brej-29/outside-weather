@@ -33,3 +33,17 @@ body[data-weather=cloudy] .intro-sun circle{fill:#b8c5b0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .source-label,.weather-metrics span,.timeline-legend,.hour,.scroll-hint,.welcome .small,footer p,footer>a:last-child{font-size:12px}
+
+.theme-control{margin-left:auto;display:flex;align-items:center;gap:9px;flex-shrink:0}.theme-control label{margin:0;font-size:12px;font-weight:400}.theme-control select{width:100px;min-height:44px;height:44px;padding:8px;font-size:12px}
+.guide-links{margin:0 5% 52px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;gap:20px;font-size:14px}
+.guide{max-width:850px;padding:50px 5% 70px}.guide h1{font-size:clamp(40px,5vw,60px);line-height:1.08}.guide h2{font-family:Outside,Georgia,serif;font-size:30px;margin:40px 0 16px}.guide p,.guide li{font-size:16px;line-height:1.8;max-width:72ch}.guide li{margin:10px 0}.guide .breadcrumb{font-size:13px;margin-bottom:30px}.guide .primary-button{display:inline-flex;text-decoration:none;margin-top:24px}.guide table{white-space:normal;font-size:14px;line-height:1.6}.guide th,.guide td{vertical-align:top}
+:root[data-theme=dark]{--paper:#142019;--ink:#e8eee5;--forest:#315e48;--muted:#b4c2b5;--line:#46584a;--pale:#2a3d30;--white:#1e2c25;--warning:#f1bd92;color-scheme:dark}
+[data-theme=dark] .primary-button,[data-theme=dark] .recommendation,[data-theme=dark] .preset-picker button[aria-pressed=true]{color:#fffef8}
+[data-theme=dark] .search-results button:hover{background:#354c3b}
+[data-theme=dark] .preset-picker button[aria-pressed=true]:hover{color:#fffef8;background:#315e48}
+[data-theme=dark] .intro-sun svg{stroke:#a4b88b}
+[data-theme=dark] .brand-period{color:#efbc83}
+[data-theme=dark] .notice,[data-theme=dark] .near-match{background:#3e3123;color:#f2d9b9}
+[data-theme=dark] .text-button:hover{color:#efbc83}
+[data-theme=dark] .skip{color:#142019}
+@media(max-width:600px){.masthead{height:auto;min-height:88px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:10px}.masthead nav{order:3;width:100%;justify-content:space-between;font-size:12px}.theme-control{gap:6px}.theme-control select{width:90px}.guide{padding-top:32px}.guide h2{font-size:27px}}

@@ -225,3 +225,7 @@ Selection uses sun gold with pine text; carets use forest; hourly scrollbars use
 
 ## Expanded planner, November 2026
 Native pressed-state weather presets sit below place selection. Sky selection remains in the preference disclosure. Exact windows retain the forest surface; alternatives use amber and textual mismatches. Calendar export appears for exact fits. A slowly rotating sun, orbital ellipse and broad atmospheric fields extend the journal identity. Reduced-motion settings disable motion.
+
+## Themes and reading surfaces
+
+The masthead has a native labeled System/Light/Dark selector. System follows the operating-system color scheme; explicit selections persist in optional browser storage. A small early script applies the theme before the stylesheet paints. Dark mode uses deep pine paper (#142019), lighter forest surfaces (#1e2c25), warm pale ink (#e8eee5), muted leaf text (#b4c2b5), and amber notices (#3e3123 / #f2d9b9). Recommendation and primary-action text remain light on forest in both modes. Mobile navigation wraps onto its own row. Guide pages reuse the same masthead, themes and serif headings, with 16px body text and a restrained reading measure.

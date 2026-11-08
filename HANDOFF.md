@@ -2,6 +2,8 @@
 
 Updated 8 November 2026. This is the durable project story, technical handoff and publishing kit. Statements about validation describe software behavior, not forecast quality or proven demand.
 
+Latest additions: a saved System/Light/Dark theme selector across the planner and guides; the supplied Google verification tag; two substantive planning guides with canonical and breadcrumb metadata; and a three-page XML sitemap with accurate modification dates and an image entry. Browser coverage expands to nine tests, including theme persistence/system changes, dark-mode accessibility and overflow, sitemap XML, matching canonical URLs and preserved Google verification metadata. Search Console verification and sitemap submission are still owner-account actions; see the SEO guide.
+
 ## Project identity
 
 - Website: https://brej-29.github.io/outside-weather/

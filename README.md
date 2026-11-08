@@ -158,4 +158,6 @@ sequenceDiagram
 
 [Complete handoff and portfolio kit](HANDOFF.md) covers the problem, decisions, difficulties, architecture, test evidence, operational limits, resume copy and LinkedIn drafts. [Search and discovery](weather_project/docs/SEO.md) explains metadata, social previews, indexing and remaining owner steps.
 
+Choose **System, Light or Dark** in the masthead; your preference is remembered. Read the public [weather window guide](https://brej-29.github.io/outside-weather/weather-window-guide.html) or [sunny and cloudy preset guide](https://brej-29.github.io/outside-weather/weather-presets.html). The [XML sitemap](https://brej-29.github.io/outside-weather/sitemap.xml) lists the real canonical pages with modification dates and a preview-image entry.
+
 The GIF above is an actual sample-mode recording. The website's moving sun and atmospheric background respect reduced-motion preferences. [Animated demo](weather_project/docs/assets/planner-demo.gif) · [Phone layout](weather_project/docs/screenshots/phone.png) · [Repository](https://github.com/brej-29/outside-weather).

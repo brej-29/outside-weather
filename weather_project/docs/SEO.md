@@ -2,6 +2,12 @@
 
 Production identity: https://brej-29.github.io/outside-weather/
 
+The expanded sitemap lists three real canonical pages: the planner, `weather-window-guide.html`, and `weather-presets.html`. It uses the standard sitemap namespace, accurate `lastmod` dates and the supported image namespace for the planner's social preview. Guide pages have unique titles, descriptions, canonical URLs, WebPage/BreadcrumbList structured data and reciprocal links. Dates should change only after substantive content updates, never on each build or live forecast refresh.
+
+Google ignores sitemap `priority` and `changefreq`, so those tags are deliberately omitted. More XML does not create ranking signals. [Google's sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). The XML is validated and every listed page is checked for a matching canonical in the browser suite. Submit the full production sitemap URL in Search Console after ownership verification.
+
+The supplied Google verification meta tag is published in the planner head. The owner still needs to click Verify in Search Console; publishing the tag alone does not establish that the account verification succeeded.
+
 Implemented: descriptive title and description; a single canonical URL; Open Graph and social-card metadata with a real PNG preview; semantic headings; indexable explanatory and FAQ text delivered in HTML; accurate WebApplication JSON-LD; a sitemap; and an allow-crawl robots file. The app is responsive, self-hosts its font, requires no account, and links to its source and weather provider.
 
 The content explains the actual job: best time for a walk, continuous weather windows, sunny or cloudy preferences, and transparent alternatives. No fabricated reviews, ratings, user counts, indexed city pages or keyword stuffing are included. Dynamic forecast results are personalized in the browser; the main explanatory page is the search landing page.
