@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-11-08T17:32:48.691Z",
+        "reason": "Agent review: weather_project/DESIGN.md intentionally specifies Arial for compact native controls and self-hosted Newsreader for display headings"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "weather_project/web/index.html"
+        ],
+        "createdAt": "2026-11-08T17:32:48.871Z",
+        "reason": "Agent review: weather_project/DESIGN.md explicitly defines the Outdoor Journal identity using warm paper and pine; this is the established light theme, paired with a deep-pine dark theme"
+      }
+    ]
+  }
+}
